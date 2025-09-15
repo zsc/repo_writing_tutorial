@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>代码仓库编写指南</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item active" >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">代码仓库编写指南</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第1章：仓库架构设计原则</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第2章：依赖管理与环境配置</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第3章：代码质量保证体系</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第4章：文档与知识管理</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第5章：版本控制策略</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第6章：性能监控与优化</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第7章：机器学习项目</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第8章：Web开发项目</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第9章：系统编程项目 *— Unix哲学：道格·麦克罗伊的简约之道*</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第10章：数据科学项目</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第11章：开源库开发</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第12章：研究代码规范</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="_1">代码仓库编写指南</h1>
+<h2 id="_2">简介</h2>
+<p>本教程面向资深程序员和AI科学家，旨在提供构建优质代码仓库的高级指导原则。我们专注于架构思维、最佳实践和领域特定的经验总结，而非具体的代码实现细节。</p>
+<h2 id="_3">目标读者</h2>
+<ul>
+<li>拥有丰富编程经验的开发者</li>
+<li>AI/ML研究人员和工程师</li>
+<li>希望提升代码组织和项目管理能力的技术人员</li>
+</ul>
+<h2 id="_4">教程结构</h2>
+<h3 id="_5">第一部分：通用原则与指导</h3>
+<p><strong><a href="chapter1.html">第1章：仓库架构设计原则</a></strong> <em>— 借鉴克里斯托弗·亚历山大的建筑模式语言</em></p>
+<ul>
+<li>项目结构的设计哲学</li>
+<li>可扩展性与可维护性权衡</li>
+<li>文件组织策略</li>
+</ul>
+<p><strong><a href="chapter2.html">第2章：依赖管理与环境配置</a></strong> <em>— 从Docker容器革命看隔离思想</em></p>
+<ul>
+<li>依赖隔离与版本控制</li>
+<li>开发环境一致性保证</li>
+<li>构建系统设计</li>
+</ul>
+<p><strong><a href="chapter3.html">第3章：代码质量保证体系</a></strong> <em>— 戴明质量管理循环的软件实践</em></p>
+<ul>
+<li>静态分析工具链</li>
+<li>测试策略分层设计</li>
+<li>持续集成最佳实践</li>
+</ul>
+<p><strong><a href="chapter4.html">第4章：文档与知识管理</a></strong> <em>— 唐纳德·克努斯的文学化编程</em></p>
+<ul>
+<li>文档即代码理念</li>
+<li>API文档自动化生成</li>
+<li>项目知识传承机制</li>
+</ul>
+<p><strong><a href="chapter5.html">第5章：版本控制策略</a></strong> <em>— Git诞生：林纳斯·托瓦兹的分布式革命</em></p>
+<ul>
+<li>Git工作流程设计</li>
+<li>分支管理模式</li>
+<li>代码评审流程优化</li>
+</ul>
+<p><strong><a href="chapter6.html">第6章：性能监控与优化</a></strong> <em>— 高德纳：过早优化是万恶之源</em></p>
+<ul>
+<li>性能基准建立</li>
+<li>监控指标设计</li>
+<li>瓶颈识别方法论</li>
+</ul>
+<h3 id="_6">第二部分：领域特定实践</h3>
+<p><strong><a href="chapter7.html">第7章：机器学习项目</a></strong> <em>— ImageNet竞赛：深度学习的工程化转折</em></p>
+<ul>
+<li>数据管道设计</li>
+<li>实验追踪与模型版本管理</li>
+<li>模型部署架构</li>
+</ul>
+<p><strong><a href="chapter8.html">第8章：Web开发项目</a></strong> <em>— REST架构：罗伊·菲尔丁的网络原则</em></p>
+<ul>
+<li>前后端架构分离</li>
+<li>API设计与版本演进</li>
+<li>安全与性能考量</li>
+</ul>
+<p><strong><a href="chapter9.html">第9章：系统编程项目</a></strong> <em>— Unix哲学：道格·麦克罗伊的简约之道</em></p>
+<ul>
+<li>内存管理与资源控制</li>
+<li>并发模型选择</li>
+<li>跨平台兼容性</li>
+</ul>
+<p><strong><a href="chapter10.html">第10章：数据科学项目</a></strong> <em>— 约翰·图基的探索性数据分析革命</em></p>
+<ul>
+<li>数据处理流水线</li>
+<li>可重现性保证</li>
+<li>计算资源管理</li>
+</ul>
+<p><strong><a href="chapter11.html">第11章：开源库开发</a></strong> <em>— GNU项目：理查德·斯托曼的自由软件运动</em></p>
+<ul>
+<li>API设计稳定性</li>
+<li>社区贡献管理</li>
+<li>发布与维护策略</li>
+</ul>
+<p><strong><a href="chapter12.html">第12章：研究代码规范</a></strong> <em>— 可重现性危机：科学计算的信任重建</em></p>
+<ul>
+<li>实验代码结构化</li>
+<li>结果重现性保证</li>
+<li>论文代码发布准备</li>
+</ul>
+<h2 id="_7">使用建议</h2>
+<ol>
+<li><strong>循序渐进</strong>：建议先阅读第一部分的通用原则，再根据具体需求选择第二部分的相关章节</li>
+<li><strong>实践导向</strong>：每个概念都应在实际项目中验证和调整</li>
+<li><strong>持续改进</strong>：随着项目发展，定期回顾和优化仓库结构</li>
+</ol>
+<h2 id="_8">关键概念预览</h2>
+<ul>
+<li><strong>架构即决策</strong>：每个文件的位置都应有明确理由</li>
+<li><strong>自动化优先</strong>：能自动化的流程绝不手动执行</li>
+<li><strong>文档驱动开发</strong>：好的文档是项目成功的基础</li>
+<li><strong>渐进式复杂化</strong>：从简单开始，按需增加复杂性</li>
+</ul>
+<hr />
+<p><em>注：本教程强调原则性指导而非具体实现，旨在提升读者的架构思维和项目管理能力。</em></p>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter1.html" class="nav-link next">第1章：仓库架构设计原则 →</a></nav>
+        </main>
+    </div>
+</body>
+</html>
